@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { cn } from "../utils/cn";
+import { motion } from "motion/react";
+import { CopyButton } from "@flornkm/ui/components/copy-button";
+import { cn } from "@flornkm/ui/lib/utils";
 import type { ResolvedTheme } from "../utils/theme";
 
 const PRESET_COLORS = [
@@ -336,14 +337,6 @@ function AngleDial({ angle, onChange }: { angle: number; onChange: (a: number) =
 /* ------------------------------------------------------------------ */
 
 function CopySnippet({ value }: { value: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = () => {
-    navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-
   return (
     <div className="flex items-start justify-between gap-3 w-full px-4 py-3 overflow-hidden">
       <div className="min-w-0 flex-1 [mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)]">
@@ -351,23 +344,7 @@ function CopySnippet({ value }: { value: string }) {
           {value}
         </pre>
       </div>
-      <button
-        onClick={copy}
-        className="relative text-sm cursor-pointer text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 font-medium h-5 w-12 shrink-0"
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={copied ? "copied" : "copy"}
-            initial={{ opacity: 0, filter: "blur(2px)", scale: 0.9 }}
-            animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-            exit={{ opacity: 0, filter: "blur(2px)", scale: 0.9 }}
-            transition={{ duration: 0.12 }}
-            className="block origin-right"
-          >
-            {copied ? "Copied" : "Copy"}
-          </motion.span>
-        </AnimatePresence>
-      </button>
+      <CopyButton text={value} />
     </div>
   );
 }
